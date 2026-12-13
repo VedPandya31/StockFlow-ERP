@@ -1,0 +1,23 @@
+package com.stock.repository;
+
+import com.stock.entity.Warehouse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface WarehouseRepository
+        extends JpaRepository<Warehouse, Long> {
+
+    Optional<Warehouse> findByWarehouseCode(String warehouseCode);
+
+    boolean existsByWarehouseCode(String warehouseCode);
+
+    Page<Warehouse>
+    findByWarehouseNameContainingIgnoreCaseOrCityContainingIgnoreCaseOrWarehouseCodeContainingIgnoreCase(
+            String warehouseName,
+            String city,
+            String warehouseCode,
+            Pageable pageable);
+}
